@@ -4,7 +4,7 @@
 
 **A color studio you can touch.** Sweep through 69 paper swatches, pin up to three colors, and turn those anchors into a palette you can compare, test, and reuse. Built by [Brajesh Kumar](https://github.com/brajesh31-dev) with native Web Components and no runtime dependencies.
 
-[Original scene](https://brajesh31-dev.github.io/swatch-wave-ui/) · [Color Studio](https://brajesh31-dev.github.io/swatch-wave-ui/studio/) · [Quickstart](#quickstart) · [Documentation](docs/README.md) · [Distribution status](docs/distribution.md)
+[Original scene](https://brajesh31-dev.github.io/swatch-wave-ui/) · [Color Studio](https://brajesh31-dev.github.io/swatch-wave-ui/studio/) · [Quickstart](#quickstart) · [Documentation](docs/README.md) · [Release v1.0.0](https://github.com/brajesh31-dev/swatch-wave-ui/releases/tag/v1.0.0) · [Distribution status](docs/distribution.md)
 
 | **69 swatches** | **8 independent tools** | **9 package manifests** | **No runtime dependencies** |
 | :---: | :---: | :---: | :---: |
@@ -45,7 +45,15 @@ Save this in a page served over HTTP. The Pages URL follows the deployed preview
 <swatch-wave-rail></swatch-wave-rail>
 ~~~
 
-### Install a verified local archive
+### Install from GitHub Packages
+
+After configuring [GitHub Packages authentication](docs/installation.md#option-c-scoped-github-packages), install just the rail:
+
+~~~sh
+npm install @brajesh31-dev/swatch-wave-ui-wave-rail@1.0.0
+~~~
+
+### Install without registry credentials
 
 From the source checkout, run `npm run pack`. In your consumer project, replace the path with the archive you built or a checksum-verified release download:
 
@@ -95,6 +103,6 @@ npm run test:browser
 
 Use Node 22 or newer. The browser suite requires Playwright and Chromium in the test environment; [verification](docs/verification.md) shows how to run it. Chromium checks are not a claim of formal WCAG, screen-reader, or cross-engine certification. See [accessible use and scope](docs/accessibility.md).
 
-[GitHub Releases](https://github.com/brajesh31-dev/swatch-wave-ui/releases) and [GitHub Packages](https://github.com/brajesh31-dev/swatch-wave-ui/packages) are separate from [npmjs.com](https://www.npmjs.com/package/@brajesh31-dev/swatch-wave-ui). The manifest version and tarball evidence do not prove remote publication.
+[GitHub Release v1.0.0](https://github.com/brajesh31-dev/swatch-wave-ui/releases/tag/v1.0.0) provides checksummed downloads. Its [release run](https://github.com/brajesh31-dev/swatch-wave-ui/actions/runs/49296657000) verified all nine [GitHub Packages](https://github.com/brajesh31-dev/swatch-wave-ui/packages) installs. Public npm availability is separate and is not confirmed.
 
 Original artwork and code © 2026 [Brajesh Kumar](https://github.com/brajesh31-dev). [MIT License](LICENSE) · [Asset provenance](NOTICE).
