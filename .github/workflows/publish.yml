@@ -27,8 +27,8 @@ jobs:
       VERSION: ${{ inputs.version }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           registry-url: https://npm.pkg.github.com
@@ -42,6 +42,7 @@ jobs:
           test "$VERSION" = "$(node -p 'require("./package.json").version')"
           test -z "$(git ls-remote --tags origin "refs/tags/v$VERSION")"
           gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --paginate --slurp | jq -e 'add|length==0'
+          gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --paginate --slurp | jq -e 'add|length==0'
           for workflow in ci.yml pages.yml; do
             gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?branch=main&event=push&head_sha=$EXPECTED_SHA&per_page=10" \
               | jq -e --arg sha "$EXPECTED_SHA" '[.workflow_runs[]|select(.head_sha==$sha)][0].conclusion=="success"'
@@ -76,6 +77,9 @@ jobs:
               done
               test "$actual" = "sha512-$expected"
             fi
+            probe="$(mktemp -d "$RUNNER_TEMP/swatch-registry.XXXXXX")"
+            npm install --prefix "$probe" --registry=https://npm.pkg.github.com --ignore-scripts --no-audit --no-fund "$name@$version"
+            jq -e --arg name "$name" --arg version "$version" '.name==$name and .version==$version' "$probe/node_modules/$name/package.json"
           done
       - name: Publish new GitHub Release
         shell: bash
@@ -83,5 +87,6 @@ jobs:
           set -euo pipefail
           test "$EXPECTED_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.commit.sha')"
           gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --paginate --slurp | jq -e 'add|length==0'
+          gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --paginate --slurp | jq -e 'add|length==0'
           gh release create "v$VERSION" artifacts/*.tgz artifacts/SHA256SUMS --target "$EXPECTED_SHA" --title "Swatch Wave UI v$VERSION" --notes-file CHANGELOG.md
           gh release view "v$VERSION" --json assets --jq '[.assets[].name]|length' | grep -x 10
