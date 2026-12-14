@@ -69,7 +69,7 @@ jobs:
               test "$existing" = "sha512-$expected"
             else
               grep -Eq '\bE404\b' "$RUNNER_TEMP/npm-registry.log" || { cat "$RUNNER_TEMP/npm-registry.log"; exit 1; }
-              npm publish "$tarball" --registry=https://npm.pkg.github.com --ignore-scripts
+              npm publish "$PWD/$tarball" --registry=https://npm.pkg.github.com --ignore-scripts
               for attempt in 1 2 3 4; do
                 actual="$(npm view "$name@$version" dist.integrity --registry=https://npm.pkg.github.com 2>/dev/null || true)"
                 [[ "$actual" != "sha512-$expected" ]] || break
