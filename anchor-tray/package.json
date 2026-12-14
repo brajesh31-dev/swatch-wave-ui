@@ -1,0 +1,37 @@
+{
+  "name": "@brajesh31-dev/swatch-wave-ui-anchor-tray",
+  "version": "1.0.0",
+  "description": "Choose, remove or clear up to three anchor colors, with accessible focus recovery.",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/swatch-wave-ui.git",
+    "directory": "anchor-tray"
+  },
+  "homepage": "https://brajesh31-dev.github.io/swatch-wave-ui/anchor-tray/",
+  "bugs": {
+    "url": "https://github.com/brajesh31-dev/swatch-wave-ui/issues"
+  },
+  "exports": "./anchor-tray.js",
+  "files": [
+    "anchor-tray.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "web-components",
+    "color",
+    "palette",
+    "design",
+    "accessibility",
+    "animation"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
