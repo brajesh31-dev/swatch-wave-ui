@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "1.0.0",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "wave-rail/wave-rail.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SwatchWaveWaveRail",
+          "description": "A three-dimensional rail of 69 color cards, with touch selection and roving keyboard focus.",
+          "customElement": true,
+          "tagName": "swatch-wave-rail"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "swatch-wave-rail",
+          "declaration": {
+            "name": "SwatchWaveWaveRail",
+            "module": "wave-rail/wave-rail.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "color-orb/color-orb.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SwatchWaveColorOrb",
+          "description": "A Canvas material preview that blends toward a color and rests when hidden or reduced motion is enabled.",
+          "customElement": true,
+          "tagName": "swatch-wave-color-orb"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "swatch-wave-color-orb",
+          "declaration": {
+            "name": "SwatchWaveColorOrb",
+            "module": "color-orb/color-orb.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "anchor-tray/anchor-tray.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SwatchWaveAnchorTray",
+          "description": "Choose, remove or clear up to three anchor colors, with accessible focus recovery.",
+          "customElement": true,
+          "tagName": "swatch-wave-anchor-tray"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "swatch-wave-anchor-tray",
+          "declaration": {
+            "name": "SwatchWaveAnchorTray",
+            "module": "anchor-tray/anchor-tray.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "palette-suggestions/palette-suggestions.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SwatchWavePaletteSuggestions",
+          "description": "Turn up to three anchors into a five-color palette and copy individual colors or the full set.",
+          "customElement": true,
+          "tagName": "swatch-wave-palette-suggestions"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "swatch-wave-palette-suggestions",
+          "declaration": {
+            "name": "SwatchWavePaletteSuggestions",
+            "module": "palette-suggestions/palette-suggestions.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "palette-compare/palette-compare.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SwatchWavePaletteCompare",
+          "description": "Reveal a second palette across the first without changing either, using an accessible range control.",
+          "customElement": true,
+          "tagName": "swatch-wave-palette-compare"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "swatch-wave-palette-compare",
+          "declaration": {
+            "name": "SwatchWavePaletteCompare",
+            "module": "palette-compare/palette-compare.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "contrast-checker/contrast-checker.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SwatchWaveContrastChecker",
+          "description": "Check relative luminance and WCAG contrast thresholds for text and backgrounds.",
+          "customElement": true,
+          "tagName": "swatch-wave-contrast-checker"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "swatch-wave-contrast-checker",
+          "declaration": {
+            "name": "SwatchWaveContrastChecker",
+            "module": "contrast-checker/contrast-checker.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "hue-strip/hue-strip.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SwatchWaveHueStrip",
+          "description": "Choose a hue and lightness with numeric controls, and copy the resulting hex color.",
+          "customElement": true,
+          "tagName": "swatch-wave-hue-strip"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "swatch-wave-hue-strip",
+          "declaration": {
+            "name": "SwatchWaveHueStrip",
+            "module": "hue-strip/hue-strip.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "gradient-editor/gradient-editor.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SwatchWaveGradientEditor",
+          "description": "Edit two to five gradient stops and angle, preview in real time, and copy the CSS.",
+          "customElement": true,
+          "tagName": "swatch-wave-gradient-editor"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "swatch-wave-gradient-editor",
+          "declaration": {
+            "name": "SwatchWaveGradientEditor",
+            "module": "gradient-editor/gradient-editor.js"
+          }
+        }
+      ]
+    }
+  ]
+}
