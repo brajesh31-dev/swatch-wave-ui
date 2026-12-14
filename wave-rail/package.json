@@ -1,0 +1,37 @@
+{
+  "name": "@brajesh31-dev/swatch-wave-ui-wave-rail",
+  "version": "1.0.0",
+  "description": "A three-dimensional rail of 69 color cards, with touch selection and roving keyboard focus.",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/swatch-wave-ui.git",
+    "directory": "wave-rail"
+  },
+  "homepage": "https://brajesh31-dev.github.io/swatch-wave-ui/wave-rail/",
+  "bugs": {
+    "url": "https://github.com/brajesh31-dev/swatch-wave-ui/issues"
+  },
+  "exports": "./wave-rail.js",
+  "files": [
+    "wave-rail.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "web-components",
+    "color",
+    "palette",
+    "design",
+    "accessibility",
+    "animation"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
