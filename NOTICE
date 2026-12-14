@@ -1,3 +1,11 @@
+Swatch Wave UI
 Copyright (c) 2026 Brajesh Kumar
 
-The reconstructed scene and the independently authored palette controls use native Canvas, CSS, HTML and JavaScript. No runtime library, remote asset, bitmap, audio, icon set or font is bundled. See LICENSE for the original code and artwork.
+The reconstructed scene and independently authored palette controls use native
+Canvas, CSS, HTML and JavaScript. The repository documentation illustrations
+docs/visuals/swatch-wave-hero.svg and docs/visuals/rail-choreography.svg are
+original SVG artwork for this project. No stills or recordings from the motion
+reference are bundled. No runtime library, remote artwork, bitmap, audio, icon
+set or font is bundled. The browser uses installed system typefaces.
+
+See LICENSE for the original code and artwork.
