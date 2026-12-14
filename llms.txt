@@ -1,14 +1,30 @@
 # Swatch Wave UI
-> Original color palette instruments by Brajesh Kumar.
+
+> Eight independent browser-native color tools by Brajesh Kumar. MIT-licensed original code and artwork. The root fullscreen reconstruction and separate Studio workbench are distinct routes.
+
+## Use and integrate
+
+- [Project README](README.md)
+- [Documentation index](docs/README.md)
+- [Component API and events](docs/components.md)
+- [Installation](docs/installation.md)
+- [Authoring callbacks](docs/authoring.md)
+- [Accessibility](docs/accessibility.md)
+- [Architecture](docs/architecture.md)
+- [Motion choreography](docs/choreography.md)
+- [Custom Elements Manifest](custom-elements.json)
+- [Verification](docs/verification.md)
+- [Distribution status](docs/distribution.md)
+
+## Browser routes
 
 - [Original scene](https://brajesh31-dev.github.io/swatch-wave-ui/)
 - [Color Studio](https://brajesh31-dev.github.io/swatch-wave-ui/studio/)
-- [Component API](docs/components.md)
-- [Wave Rail](https://brajesh31-dev.github.io/swatch-wave-ui/wave-rail/): A three-dimensional rail of 69 color cards, with touch selection and roving keyboard focus.
-- [Color Orb](https://brajesh31-dev.github.io/swatch-wave-ui/color-orb/): A Canvas material preview that blends toward a color and rests when hidden or reduced motion is enabled.
-- [Anchor Tray](https://brajesh31-dev.github.io/swatch-wave-ui/anchor-tray/): Choose, remove or clear up to three anchor colors, with accessible focus recovery.
-- [Palette Suggestions](https://brajesh31-dev.github.io/swatch-wave-ui/palette-suggestions/): Turn up to three anchors into a five-color palette and copy individual colors or the full set.
-- [Palette Compare](https://brajesh31-dev.github.io/swatch-wave-ui/palette-compare/): Reveal a second palette across the first without changing either, using an accessible range control.
-- [Contrast Checker](https://brajesh31-dev.github.io/swatch-wave-ui/contrast-checker/): Check relative luminance and WCAG contrast thresholds for text and backgrounds.
-- [Hue Strip](https://brajesh31-dev.github.io/swatch-wave-ui/hue-strip/): Choose a hue and lightness with numeric controls, and copy the resulting hex color.
-- [Gradient Editor](https://brajesh31-dev.github.io/swatch-wave-ui/gradient-editor/): Edit two to five gradient stops and angle, preview in real time, and copy the CSS.
+- [Wave Rail](https://brajesh31-dev.github.io/swatch-wave-ui/wave-rail/)
+- [Color Orb](https://brajesh31-dev.github.io/swatch-wave-ui/color-orb/)
+- [Anchor Tray](https://brajesh31-dev.github.io/swatch-wave-ui/anchor-tray/)
+- [Palette Suggestions](https://brajesh31-dev.github.io/swatch-wave-ui/palette-suggestions/)
+- [Palette Compare](https://brajesh31-dev.github.io/swatch-wave-ui/palette-compare/)
+- [Contrast Checker](https://brajesh31-dev.github.io/swatch-wave-ui/contrast-checker/)
+- [Hue Strip](https://brajesh31-dev.github.io/swatch-wave-ui/hue-strip/)
+- [Gradient Editor](https://brajesh31-dev.github.io/swatch-wave-ui/gradient-editor/)
