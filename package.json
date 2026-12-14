@@ -1,0 +1,62 @@
+{
+  "name": "@brajesh31-dev/swatch-wave-ui",
+  "version": "1.0.0",
+  "description": "Eight native tools for exploring color, palettes, contrast and CSS gradients.",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/swatch-wave-ui.git"
+  },
+  "homepage": "https://brajesh31-dev.github.io/swatch-wave-ui/studio/",
+  "bugs": {
+    "url": "https://github.com/brajesh31-dev/swatch-wave-ui/issues"
+  },
+  "exports": {
+    ".": "./swatch-wave-ui.js",
+    "./wave-rail": "./wave-rail/wave-rail.js",
+    "./color-orb": "./color-orb/color-orb.js",
+    "./anchor-tray": "./anchor-tray/anchor-tray.js",
+    "./palette-suggestions": "./palette-suggestions/palette-suggestions.js",
+    "./palette-compare": "./palette-compare/palette-compare.js",
+    "./contrast-checker": "./contrast-checker/contrast-checker.js",
+    "./hue-strip": "./hue-strip/hue-strip.js",
+    "./gradient-editor": "./gradient-editor/gradient-editor.js"
+  },
+  "files": [
+    "swatch-wave-ui.js",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "custom-elements.json",
+    "wave-rail/wave-rail.js",
+    "color-orb/color-orb.js",
+    "anchor-tray/anchor-tray.js",
+    "palette-suggestions/palette-suggestions.js",
+    "palette-compare/palette-compare.js",
+    "contrast-checker/contrast-checker.js",
+    "hue-strip/hue-strip.js",
+    "gradient-editor/gradient-editor.js"
+  ],
+  "keywords": [
+    "web-components",
+    "color",
+    "palette",
+    "design",
+    "accessibility",
+    "animation"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "pack": "node scripts/pack.mjs",
+    "test:browser": "node test/browser.cjs"
+  }
+}
