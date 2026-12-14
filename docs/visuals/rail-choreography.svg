@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1230 340" width="1230" height="340" role="img" aria-labelledby="title description">
+  <title id="title">Three interaction studies: rest, spread, and crossfall</title>
+  <desc id="description">An illustration of low compressed cards at rest, a cobalt crest above lagging shoulder cards, and a cobalt crest falling as a warm ochre crest opens.</desc>
+  <defs>
+    <linearGradient id="paper" y2="1" x2=".7"><stop stop-color="#f9f6eb"/><stop offset="1" stop-color="#eef0e5"/></linearGradient>
+    <linearGradient id="shadow" x2="1" y2=".85"><stop stop-color="#354638" stop-opacity=".42"/><stop offset="1" stop-color="#354638" stop-opacity=".03"/></linearGradient>
+    <radialGradient id="rest-orb" cx=".26" cy=".24"><stop stop-color="#fafff9"/><stop offset=".48" stop-color="#abded8"/><stop offset="1" stop-color="#b3a3c2"/></radialGradient>
+    <radialGradient id="blue-orb" cx=".26" cy=".24"><stop stop-color="#e1fbff"/><stop offset=".49" stop-color="#78a4bd"/><stop offset="1" stop-color="#556c9c"/></radialGradient>
+    <radialGradient id="ochre-orb" cx=".26" cy=".24"><stop stop-color="#fff8d8"/><stop offset=".49" stop-color="#e3c683"/><stop offset="1" stop-color="#bf9463"/></radialGradient>
+    <g id="card"><rect width="50" height="82" rx="2" fill="#f9f5e9" stroke="#a7a99b"/><rect x="4" y="4" width="42" height="58" fill="currentColor"/><path d="M4 67h24v2H4zm0 7h42v4H4z" fill="currentColor"/></g>
+    <g id="low"><use href="#card" x="0" style="color:#8c655d"/><use href="#card" x="15" style="color:#b77673"/><use href="#card" x="30" style="color:#955f86"/><use href="#card" x="45" style="color:#696092"/><use href="#card" x="60" style="color:#46668f"/><use href="#card" x="75" style="color:#547c92"/><use href="#card" x="90" style="color:#6c9d87"/><use href="#card" x="105" style="color:#91a375"/><use href="#card" x="120" style="color:#b4a765"/><use href="#card" x="135" style="color:#bc944d"/><use href="#card" x="150" style="color:#b57855"/><use href="#card" x="165" style="color:#6f665b"/></g>
+  </defs>
+  <rect width="1230" height="340" fill="url(#paper)"/>
+  <g fill="none" stroke="#919b8b"><rect x="18" y="18" width="1194" height="304" rx="10"/><path d="M416 18v304m398-304v304M18 72h1194M18 275h1194"/></g>
+  <g fill="#30473c" font-family="monospace" font-size="14" letter-spacing="2">
+    <text x="39" y="52">01 / IDLE</text><text x="437" y="52">02 / LOCAL CREST</text><text x="835" y="52">03 / CROSSFALL</text>
+  </g>
+  <g stroke="#7b8c7e" stroke-opacity=".6"><path d="M46 249h344m54 0h344m54 0h344"/><path d="M47 238h343m54 0h344m54 0h344" stroke-dasharray="3 4"/></g>
+  <g fill="url(#shadow)"><path d="M91 232h207l37 16H61z"/><path d="M498 227h201l79 27H468z"/><path d="M917 226h204l56 29H879z"/></g>
+  <circle cx="218" cy="139" r="43" fill="url(#rest-orb)" stroke="#eefff3"/>
+  <circle cx="615" cy="133" r="44" fill="url(#blue-orb)" stroke="#f2fcfb"/>
+  <circle cx="1015" cy="130" r="45" fill="url(#ochre-orb)" stroke="#fffbe9"/>
+  <use href="#low" transform="translate(93 221) matrix(1.05 0 -.19 .23 0 0)"/>
+  <use href="#low" transform="translate(492 222) matrix(1.05 0 -.21 .24 0 0)"/>
+  <use href="#card" transform="translate(550 193) rotate(-14 25 70) scale(.8 .55)" style="color:#7778a5"/>
+  <use href="#card" transform="translate(573 166) rotate(-8 25 70) scale(.87 .9)" style="color:#4c6494"/>
+  <use href="#card" x="598" y="154" style="color:#355981"/>
+  <use href="#card" transform="translate(634 174) rotate(8 25 70) scale(.84 .8)" style="color:#558f9a"/>
+  <use href="#card" transform="translate(663 195) rotate(13 25 70) scale(.7 .55)" style="color:#88a7a0"/>
+  <use href="#low" transform="translate(891 222) matrix(1.05 0 -.18 .24 0 0)"/>
+  <use href="#card" transform="translate(912 204) rotate(-12 25 70) scale(.75 .43)" style="color:#658099"/>
+  <use href="#card" transform="translate(942 198) rotate(-5 25 70) scale(.8 .53)" style="color:#536d90"/>
+  <use href="#card" transform="translate(1026 176) rotate(-8 25 70) scale(.81 .83)" style="color:#bda866"/>
+  <use href="#card" x="1058" y="154" style="color:#c9a653"/>
+  <use href="#card" transform="translate(1098 180) rotate(9 25 70) scale(.8 .76)" style="color:#ad7a4f"/>
+  <g fill="#32483d" font-family="Georgia, serif" font-size="17">
+    <text x="39" y="304">Neutral orb, compressed footprint</text>
+    <text x="437" y="304">Center leads, shoulders follow</text>
+    <text x="835" y="304">Previous falls while the next rises</text>
+  </g>
+</svg>
