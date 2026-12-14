@@ -1,0 +1,87 @@
+name: Publish verified version
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full verified main SHA
+        required: true
+        type: string
+      version:
+        description: Exact version, without the v prefix
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+  issues: read
+  pull-requests: read
+  packages: write
+concurrency:
+  group: swatch-wave-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: https://npm.pkg.github.com
+      - name: Verify release gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" = refs/heads/main && "$EXPECTED_SHA" =~ ^[a-f0-9]{40}$ && "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$EXPECTED_SHA" = "$(git rev-parse HEAD)"
+          test "$EXPECTED_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.commit.sha')"
+          test "$VERSION" = "$(node -p 'require("./package.json").version')"
+          test -z "$(git ls-remote --tags origin "refs/tags/v$VERSION")"
+          gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --paginate --slurp | jq -e 'add|length==0'
+          for workflow in ci.yml pages.yml; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?branch=main&event=push&head_sha=$EXPECTED_SHA&per_page=10" \
+              | jq -e --arg sha "$EXPECTED_SHA" '[.workflow_runs[]|select(.head_sha==$sha)][0].conclusion=="success"'
+          done
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          curl --fail --retry 4 --silent --show-error "https://$owner.github.io/${GITHUB_REPOSITORY#*/}/version.json" \
+            | jq -e --arg sha "$EXPECTED_SHA" '.sha==$sha'
+      - run: npm test
+      - run: npm run pack
+      - name: Publish and verify nine exact GitHub Packages
+        shell: bash
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          (cd artifacts && sha256sum --check SHA256SUMS)
+          test "$(find artifacts -maxdepth 1 -name '*.tgz' | wc -l)" -eq 9
+          for tarball in artifacts/*.tgz; do
+            name="$(tar xOzf "$tarball" package/package.json | jq -r .name)"
+            version="$(tar xOzf "$tarball" package/package.json | jq -r .version)"
+            test "$version" = "$VERSION"
+            expected="$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)"
+            if existing="$(npm view "$name@$version" dist.integrity --registry=https://npm.pkg.github.com 2>"$RUNNER_TEMP/npm-registry.log")"; then
+              test "$existing" = "sha512-$expected"
+            else
+              grep -Eq '\bE404\b' "$RUNNER_TEMP/npm-registry.log" || { cat "$RUNNER_TEMP/npm-registry.log"; exit 1; }
+              npm publish "$tarball" --registry=https://npm.pkg.github.com --ignore-scripts
+              for attempt in 1 2 3 4; do
+                actual="$(npm view "$name@$version" dist.integrity --registry=https://npm.pkg.github.com 2>/dev/null || true)"
+                [[ "$actual" != "sha512-$expected" ]] || break
+                sleep 5
+              done
+              test "$actual" = "sha512-$expected"
+            fi
+          done
+      - name: Publish new GitHub Release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$EXPECTED_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.commit.sha')"
+          gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --paginate --slurp | jq -e 'add|length==0'
+          gh release create "v$VERSION" artifacts/*.tgz artifacts/SHA256SUMS --target "$EXPECTED_SHA" --title "Swatch Wave UI v$VERSION" --notes-file CHANGELOG.md
+          gh release view "v$VERSION" --json assets --jq '[.assets[].name]|length' | grep -x 10
