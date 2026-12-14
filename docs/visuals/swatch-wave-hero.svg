@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="500" viewBox="0 0 1280 500" role="img" aria-labelledby="title description">
+  <title id="title">Swatch Wave UI</title>
+  <desc id="description">A paper-colored editorial illustration of a blue-green swatch fan, reflected shadows and a luminous cyan and plum orb.</desc>
+  <defs>
+    <linearGradient id="paper" x2=".95" y2=".9">
+      <stop stop-color="#fcf9f0"/><stop offset=".46" stop-color="#f2efe4"/><stop offset="1" stop-color="#e4e9df"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#dffefa" stop-opacity=".9"/><stop offset="1" stop-color="#effffb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sphere" cx=".28" cy=".2" r=".82">
+      <stop stop-color="#f7fffe"/><stop offset=".22" stop-color="#a2e9e4"/><stop offset=".58" stop-color="#799bad"/><stop offset=".84" stop-color="#807297"/><stop offset="1" stop-color="#e7d6e5"/>
+    </radialGradient>
+    <linearGradient id="orb-sheen" x2=".18" y2="1">
+      <stop stop-color="#e1aee1" stop-opacity=".65"/><stop offset=".63" stop-color="#d3d5fb" stop-opacity=".08"/><stop offset="1" stop-color="#c3fff7" stop-opacity=".56"/>
+    </linearGradient>
+    <linearGradient id="cast" x2="1" y2="1">
+      <stop stop-color="#40584c" stop-opacity=".42"/><stop offset="1" stop-color="#a5ad9c" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="print" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M.5 .5h1m4 5h1m3 3h1" stroke="#354338" stroke-opacity=".14" stroke-width="1"/>
+    </pattern>
+    <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+    <clipPath id="sphere-cut"><path d="M987 93c35-18 84-6 107 31 25 38 8 86-25 106-36 20-84 11-111-24-29-38-12-94 29-113Z"/></clipPath>
+    <g id="swatch">
+      <rect x=".5" y=".5" width="63" height="119" rx="2" fill="#f9f6e8" stroke="#a6a598"/>
+      <rect x="5" y="5" width="54" height="82" rx="1" fill="currentColor"/>
+      <path d="M6 95h35v3H6zM6 102h20v2H6z" fill="#484e44" opacity=".67"/>
+      <path d="M5 110h54v4H5z" fill="currentColor"/>
+    </g>
+  </defs>
+  <rect width="1280" height="500" fill="url(#paper)"/>
+  <rect width="1280" height="500" fill="url(#print)" opacity=".48"/>
+  <path d="M36 32h1208v436H36zM36 82h1208m0 335H36" fill="none" stroke="#677369" stroke-opacity=".53"/>
+  <path d="M52 32v50m0 335v51m1176-436v50m0 335v51" stroke="#677369" stroke-opacity=".53"/>
+  <g fill="#2f4940" font-family="monospace" font-size="15" letter-spacing="3">
+    <text x="70" y="63">COLOR INSTRUMENTS / SW—01</text>
+    <text x="1205" y="63" text-anchor="end">FIELD NOTES / NATIVE UI</text>
+    <text x="70" y="449">BRAJESH KUMAR</text>
+    <text x="1205" y="449" text-anchor="end">PAPER / PIGMENT / LIGHT</text>
+  </g>
+  <text x="69" y="215" fill="#263931" font-family="Georgia, serif" font-size="120" letter-spacing="-6">Swatch Wave</text>
+  <text x="79" y="270" fill="#33493e" font-family="Georgia, serif" font-size="32">A color studio you can touch.</text>
+  <text x="81" y="319" fill="#3e554a" font-family="monospace" font-size="15" letter-spacing="2">8 BROWSER-NATIVE TOOLS  /  MIT</text>
+  <path d="M81 351h340" fill="none" stroke="#758377"/>
+  <g transform="translate(81 366)" fill="none" stroke="#526b5d" stroke-width="1.5"><path d="M0 0h45m-5-5 5 5-5 5"/><path d="M75 0h78" stroke-dasharray="3 4"/></g>
+  <circle cx="1024" cy="165" r="136" fill="url(#halo)" filter="url(#soft)"/>
+  <path d="M987 93c35-18 84-6 107 31 25 38 8 86-25 106-36 20-84 11-111-24-29-38-12-94 29-113Z" fill="url(#sphere)" stroke="#ebf7f4" stroke-width="3"/>
+  <g clip-path="url(#sphere-cut)">
+    <path d="M930 143c63-48 100-9 152-1s53-19 80-31v80c-56 39-115 6-166-3-30-5-49 4-66 18Z" fill="url(#orb-sheen)" filter="url(#soft)"/>
+    <ellipse cx="993" cy="123" rx="32" ry="13" fill="#e8fffa" opacity=".66" transform="rotate(-28 993 123)" filter="url(#soft)"/>
+  </g>
+  <ellipse cx="899" cy="380" rx="253" ry="21" fill="#4e6154" opacity=".22" filter="url(#soft)"/>
+  <path d="M646 379h527l-65 20H689Z" fill="#9aa997" opacity=".21"/>
+  <path d="M766 351h232l115 58h-265z" fill="url(#cast)"/>
+  <g transform="translate(655 327) matrix(1 0 -.31 .27 0 0)">
+    <use href="#swatch" x="0" style="color:#b26663"/><use href="#swatch" x="16" style="color:#bc6b67"/><use href="#swatch" x="32" style="color:#b55778"/><use href="#swatch" x="48" style="color:#7f5d92"/><use href="#swatch" x="64" style="color:#69618d"/><use href="#swatch" x="80" style="color:#4f5890"/>
+  </g>
+  <g transform="translate(1030 329) matrix(1 0 .28 .26 0 0)">
+    <use href="#swatch" x="0" style="color:#59896d"/><use href="#swatch" x="16" style="color:#83a467"/><use href="#swatch" x="32" style="color:#a3a75e"/><use href="#swatch" x="48" style="color:#bfad57"/><use href="#swatch" x="64" style="color:#b9914c"/><use href="#swatch" x="80" style="color:#a76f47"/>
+  </g>
+  <use href="#swatch" transform="translate(764 288) rotate(-13 32 120) scale(.84 .68)" style="color:#63659d"/>
+  <use href="#swatch" transform="translate(805 269) rotate(-8 32 120) scale(.93 .82)" style="color:#476796"/>
+  <use href="#swatch" transform="translate(851 230) rotate(-3 32 120) scale(1 1.12)" style="color:#2e5979"/>
+  <use href="#swatch" transform="translate(973 288) rotate(13 32 120) scale(.84 .68)" style="color:#7daa8d"/>
+  <use href="#swatch" transform="translate(932 269) rotate(8 32 120) scale(.93 .82)" style="color:#5b9581"/>
+  <use href="#swatch" transform="translate(887 214) scale(1.03 1.26)" style="color:#388779"/>
+</svg>
