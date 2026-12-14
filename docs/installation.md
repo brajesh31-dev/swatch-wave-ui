@@ -31,11 +31,11 @@ Run `npm run pack` from a reviewed checkout. All nine archives and `SHA256SUMS` 
 npm install ./artifacts/brajesh31-dev-swatch-wave-ui-contrast-checker-1.0.0.tgz
 ~~~
 
-If using a release download, verify the checksum from that same [GitHub Release](https://github.com/brajesh31-dev/swatch-wave-ui/releases), then use the file's actual location. The leaf registers only `swatch-wave-contrast-checker`. The umbrella `@brajesh31-dev/swatch-wave-ui` registers all eight; `@brajesh31-dev/swatch-wave-ui/contrast-checker` imports the corresponding umbrella subpath if the umbrella is installed.
+If using a release download, verify the checksum from that same [v1.0.0 GitHub Release](https://github.com/brajesh31-dev/swatch-wave-ui/releases/tag/v1.0.0), then use the file's actual location. The leaf registers only `swatch-wave-contrast-checker`. The umbrella `@brajesh31-dev/swatch-wave-ui` registers all eight; `@brajesh31-dev/swatch-wave-ui/contrast-checker` imports the corresponding umbrella subpath if the umbrella is installed.
 
 ## Option C: scoped GitHub Packages
 
-Only use this path after the package and exact version are listed and your credential has access. Configure a package-read credential through the local environment or CI secrets. Never commit a credential:
+All nine v1.0.0 packages were published and installed with authentication in the [verified release run](https://github.com/brajesh31-dev/swatch-wave-ui/actions/runs/49296657000). These commands use GitHub Packages, not npmjs.com. If you can't authenticate, use the verified release tarballs above. Configure a package-read credential through the local environment or CI secrets. Never commit a credential:
 
 ~~~ini
 @brajesh31-dev:registry=https://npm.pkg.github.com/
