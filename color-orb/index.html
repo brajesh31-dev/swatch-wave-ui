@@ -3,5 +3,10 @@
 <title>Color Orb · Swatch Wave</title><meta name="description" content="A Canvas material preview that blends toward a color and rests when hidden or reduced motion is enabled."><link rel="stylesheet" href="../studio/studio.css">
 <script type="module" src="./color-orb.js"></script></head>
 <body><a class="skip" href="#main">Skip to main content</a><header class="mast"><div class="frame"><a class="brand" href="../">Swatch Wave</a><nav aria-label="Primary"><a href="../">Original scene</a><a href="../studio/">Studio</a><a href="https://github.com/brajesh31-dev/swatch-wave-ui">GitHub</a></nav></div></header>
-<main class="frame" id="main"><header class="intro"><p class="eyebrow">SW / Standalone component</p><h1>Color Orb</h1><p>A Canvas material preview that blends toward a color and rests when hidden or reduced motion is enabled.</p></header><section class="sample"><swatch-wave-color-orb></swatch-wave-color-orb><p><code>@brajesh31-dev/swatch-wave-ui-color-orb</code></p></section></main>
-<footer class="frame">Brajesh Kumar · MIT · Original artwork and native components.</footer></body></html>
+<main class="frame" id="main"><header class="intro"><p class="eyebrow">SW / Standalone component</p><h1>Color Orb</h1><p>A Canvas material preview that blends toward a color and rests when hidden or reduced motion is enabled.</p></header><section class="sample"><swatch-wave-color-orb></swatch-wave-color-orb><p><label for="demo-color">Preview color</label> <input id="demo-color" type="color" value="#63A996"> <button type="button" id="demo-reset">Reset</button></p><p><code>@brajesh31-dev/swatch-wave-ui-color-orb</code></p></section></main>
+<footer class="frame">Brajesh Kumar · MIT · Original artwork and native components.</footer><script type="module">
+await customElements.whenDefined('swatch-wave-color-orb');
+const orb=document.querySelector('swatch-wave-color-orb');
+document.querySelector('#demo-color').addEventListener('input',event=>{orb.color=event.target.value;});
+document.querySelector('#demo-reset').addEventListener('click',()=>{orb.color=null;});
+</script></body></html>
