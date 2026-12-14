@@ -57,6 +57,39 @@ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=u
   await page.keyboard.press('Escape');await page.waitForFunction(()=>document.querySelector('#hex').textContent==='#E5E2D9');
   await page.goto(host+'/studio/');await page.waitForFunction(()=>customElements.get('swatch-wave-gradient-editor'));
   const cards=page.locator('swatch-wave-rail .card');
+  const railBox=await page.locator('swatch-wave-rail .deck').boundingBox();
+  const railX=index=>railBox.x+railBox.width*(.135+.73*index/68);
+  const railY=railBox.y+railBox.height*.68;
+  const captureAngles=async (indices,subject)=>{
+    await page.evaluate(({indices,subject})=>{
+      const rail=document.querySelector('swatch-wave-rail'), cards=rail.shadowRoot.querySelectorAll('.card');
+      window.swatchFrameEvidence=null;
+      rail.addEventListener('wave-preview',e=>{
+        if(e.detail.hex!==subject)return;
+        const frames=[];
+        const record=()=>{
+          frames.push(indices.map(i=>Number(cards[i].style.transform.match(/rotateX\(([-.\d]+)deg\)/)?.[1])));
+          if(frames.length<24)requestAnimationFrame(record);else window.swatchFrameEvidence=frames;
+        };
+        requestAnimationFrame(record);
+      },{once:true});
+    },{indices,subject});
+  };
+  await page.mouse.move(2,2);
+  await captureAngles([23,25],'#294489');
+  await page.mouse.move(railX(23),railY);
+  await page.waitForFunction(()=>window.swatchFrameEvidence);
+  const opening=await page.evaluate(()=>window.swatchFrameEvidence);
+  assert.ok(opening[0][0]>15&&opening.at(-1)[0]<8,'normal motion passes through an opening arc');
+  assert.ok(opening.some(([center,side])=>center<22&&side>center+12),'side cards lag and open less than the crest');
+  assert.ok(Number(await page.locator('swatch-wave-rail .cast').nth(23).evaluate(x=>x.style.opacity))>.45,'a tall crest casts a separate ground shadow');
+  await captureAngles([23,48],'#D8BD56');
+  await page.mouse.move(railX(48),railY);
+  await page.waitForFunction(()=>window.swatchFrameEvidence);
+  const crossfall=await page.evaluate(()=>window.swatchFrameEvidence);
+  assert.ok(crossfall.some(([previous,next])=>previous>8&&previous<50&&next>8&&next<50),'old and new crests animate concurrently');
+  assert.ok(crossfall.at(-1)[0]>50&&crossfall.at(-1)[1]<8,'old crest falls while next crest settles upright');
+  await page.mouse.move(2,2);
   assert.equal(await cards.nth(34).locator('.area').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(67, 139, 121)','standalone rail retains the painted swatch fill');
   await cards.nth(34).focus();await page.keyboard.press('ArrowRight');await page.keyboard.press('Space');
   assert.equal(await page.locator('swatch-wave-anchor-tray .chip').count(),1);
@@ -97,10 +130,23 @@ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=u
       await phone.waitForTimeout(70);assert.equal(await canvas.evaluate(el=>el.toDataURL()),image,'reduced-motion orb must be static');
     }
   }
-  await phone.locator('swatch-wave-wave-rail, swatch-wave-rail').first().scrollIntoViewIfNeeded();
+  await phone.locator('swatch-wave-rail').scrollIntoViewIfNeeded();
   const deck=await phone.locator('swatch-wave-rail .deck').boundingBox();
+  const fingers=await phone.context().newCDPSession(phone);
+  const y=Math.round(deck.y+deck.height*.68),x=Math.round(deck.x+deck.width*.25);
+  await fingers.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+  for(const f of [.33,.43,.55,.65,.72]){
+    await fingers.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:Math.round(deck.x+deck.width*f),y}]});
+  }
+  await fingers.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  assert.equal(await phone.locator('swatch-wave-anchor-tray .chip').count(),0,'horizontal thumb scrub previews without anchoring');
+  await phone.waitForFunction(()=>document.querySelector('swatch-wave-color-orb').color==='#AE6532');
+  const reduced=phone.locator('swatch-wave-rail .card').nth(51);
+  await phone.waitForFunction(()=>Number(document.querySelector('swatch-wave-rail').shadowRoot.querySelectorAll('.card')[51].style.transform.match(/rotateX\(([-.\d]+)deg\)/)?.[1])<=3.1);
+  const settled=await reduced.evaluate(el=>el.style.transform);await phone.waitForTimeout(90);
+  assert.equal(await reduced.evaluate(el=>el.style.transform),settled,'reduced motion commits the rail pose with no follow-through');
   await phone.touchscreen.tap(deck.x+deck.width*.44,deck.y+deck.height*.68);
-  assert.equal(await phone.locator('swatch-wave-anchor-tray .chip').count(),1);
+  assert.equal(await phone.locator('swatch-wave-anchor-tray .chip').count(),1,'a touch tap anchors once');
   for(const slug of [...components,'umbrella']){
     await page.goto(host+'/test-install/'+slug);
     await page.waitForFunction(t=>customElements.get(t),tag(slug==='umbrella'?'wave-rail':slug));
@@ -108,7 +154,7 @@ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=u
     assert.deepEqual(registered,slug==='umbrella'?components.map(tag):[tag(slug)],slug+' register set');
   }
   assert.deepEqual(errors,[]);
-  console.log('PASS: original root, Studio tools, real keyboard/Tap, WCAG boundaries, Clipboard, all 8 standalone routes at 390 px/reduced motion, and offline installs/isolated registration for 9 tarballs.');
+  console.log('PASS: original root, staged rail opening/crossfall and cast shadows, normal keyboard, real mobile thumb scrub and tap, WCAG boundaries, Clipboard, 8 standalone routes at 390 px/reduced motion, and 9 offline install registration checks.');
  }finally{
   await browser?.close();
   if(server)await new Promise(r=>server.close(r));
