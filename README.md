@@ -2,6 +2,10 @@
 
 ![Swatch Wave UI: a pigmented paper fan, soft cast shadows and a luminous orb](docs/visuals/swatch-wave-hero.svg)
 
+[![Open the live studio](https://img.shields.io/badge/Demo-Color%20studio-237a83)](https://brajesh31-dev.github.io/swatch-wave-ui/studio/) [![GitHub Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-64455e)](https://github.com/brajesh31-dev/swatch-wave-ui/releases/tag/v1.0.0) [![GitHub Packages: 8 standalone](https://img.shields.io/badge/GitHub%20Packages-8%20standalone-233e5d)](https://github.com/brajesh31-dev/swatch-wave-ui/packages) [![MIT license](https://img.shields.io/badge/License-MIT-95684c)](LICENSE)
+
+**Color palettes · Web Components · CSS gradients · Contrast**
+
 **A color studio you can touch.** Sweep through 69 paper swatches, pin up to three colors, and turn those anchors into a palette you can compare, test, and reuse. Built by [Brajesh Kumar](https://github.com/brajesh31-dev) with native Web Components and no runtime dependencies.
 
 [Original scene](https://brajesh31-dev.github.io/swatch-wave-ui/) · [Color Studio](https://brajesh31-dev.github.io/swatch-wave-ui/studio/) · [Quickstart](#quickstart) · [Documentation](docs/README.md) · [Release v1.0.0](https://github.com/brajesh31-dev/swatch-wave-ui/releases/tag/v1.0.0) · [Distribution status](docs/distribution.md)
