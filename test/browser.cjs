@@ -57,6 +57,7 @@ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=u
   await page.keyboard.press('Escape');await page.waitForFunction(()=>document.querySelector('#hex').textContent==='#E5E2D9');
   await page.goto(host+'/studio/');await page.waitForFunction(()=>customElements.get('swatch-wave-gradient-editor'));
   const cards=page.locator('swatch-wave-rail .card');
+  assert.equal(await cards.nth(34).locator('.area').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(67, 139, 121)','standalone rail retains the painted swatch fill');
   await cards.nth(34).focus();await page.keyboard.press('ArrowRight');await page.keyboard.press('Space');
   assert.equal(await page.locator('swatch-wave-anchor-tray .chip').count(),1);
   assert.equal(await page.locator('swatch-wave-palette-suggestions .chip').count(),5);
