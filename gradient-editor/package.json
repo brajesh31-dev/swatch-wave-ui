@@ -1,0 +1,37 @@
+{
+  "name": "@brajesh31-dev/swatch-wave-ui-gradient-editor",
+  "version": "1.0.0",
+  "description": "Edit two to five gradient stops and angle, preview in real time, and copy the CSS.",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/swatch-wave-ui.git",
+    "directory": "gradient-editor"
+  },
+  "homepage": "https://brajesh31-dev.github.io/swatch-wave-ui/gradient-editor/",
+  "bugs": {
+    "url": "https://github.com/brajesh31-dev/swatch-wave-ui/issues"
+  },
+  "exports": "./gradient-editor.js",
+  "files": [
+    "gradient-editor.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "web-components",
+    "color",
+    "palette",
+    "design",
+    "accessibility",
+    "animation"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
