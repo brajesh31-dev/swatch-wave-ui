@@ -1,0 +1,37 @@
+{
+  "name": "@brajesh31-dev/swatch-wave-ui-contrast-checker",
+  "version": "1.0.0",
+  "description": "Check relative luminance and WCAG contrast thresholds for text and backgrounds.",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/swatch-wave-ui.git",
+    "directory": "contrast-checker"
+  },
+  "homepage": "https://brajesh31-dev.github.io/swatch-wave-ui/contrast-checker/",
+  "bugs": {
+    "url": "https://github.com/brajesh31-dev/swatch-wave-ui/issues"
+  },
+  "exports": "./contrast-checker.js",
+  "files": [
+    "contrast-checker.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "web-components",
+    "color",
+    "palette",
+    "design",
+    "accessibility",
+    "animation"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
