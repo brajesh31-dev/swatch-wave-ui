@@ -1,20 +1,43 @@
-# Component API
+# Component API and event contract
 
-The modules register native custom elements and have no runtime dependencies. Imports are idempotent. Import a leaf to register only its own tag. User-intent events bubble and cross shadow roots. Assigning properties is silent; observers need not defend against feedback loops.
+[Installation](installation.md) · [Application authoring](authoring.md) · [Custom Elements Manifest](../custom-elements.json)
 
-| Tag | Properties and methods | User events |
+All eight tags are browser-only custom elements. Import a leaf package to register its one tag, or import the umbrella to register all eight. Registrations are guarded against duplicate definitions. Assign component properties after registration; getters expose the current public state.
+
+| Element | Input and output | When it emits |
 | --- | --- | --- |
-| `swatch-wave-rail` | `anchors`: array of up to 3 hex colors. Exports immutable `swatches`. | `wave-preview` → `{hex,name}`; `wave-anchor-change` → `{anchors,hex,name,selected}`; `wave-limit` → `{max:3}`. |
-| `swatch-wave-color-orb` | `color` attribute/property: full hex or null for unselected. | None. |
-| `swatch-wave-anchor-tray` | `values`: array of up to 3 hex colors. | `wave-anchor-change` → `{anchors}`. |
-| `swatch-wave-palette-suggestions` | `anchors`, optional `alternate`, read-only `colors`. | `wave-export` → `{text}`, whether copied or shown for manual copy. |
-| `swatch-wave-palette-compare` | `palettes`: exactly two arrays; `split`: 0–100. | `wave-compare` → `{split}`. |
-| `swatch-wave-contrast-checker` | `colors`: `{foreground,background}`. | `wave-contrast` → `{ratio,normal,large,enhanced,foreground,background}`. |
-| `swatch-wave-hue-strip` | `hue`: 0–359; read-only `color`. | `wave-color` → `{hex}`. |
-| `swatch-wave-gradient-editor` | `stops`: standalone array of 2–5 hex values; read-only `angle`, `css`. | `wave-gradient` → `{angle,stops,css}`. |
+| `swatch-wave-rail` | `anchors`: up to 3 unique hex colors. Named module export `swatches`: immutable array of `{hex,name}` (69 entries). | `wave-preview` on a distinct hovered/scrubbed/focused swatch → `{hex,name}` (both `null` when cleared); `wave-anchor-change` on toggle → `{anchors,hex,name,selected}`; `wave-limit` on a fourth add → `{max:3}`. |
+| `swatch-wave-color-orb` | `color` attribute/property: full hex or `null` for unselected. Setting the property does not rewrite the attribute. | No custom events. |
+| `swatch-wave-anchor-tray` | `values`: up to 3 unique hex colors. | `wave-anchor-change` after adding, removing, or clearing → `{anchors}`. |
+| `swatch-wave-palette-suggestions` | `anchors`, optional `alternate` companion, read-only `colors` (0 or 5). | `wave-export` after a copy attempt → `{text}`. Payload is the requested text, not a success flag. |
+| `swatch-wave-palette-compare` | `palettes`: `[reference, candidate]`, each 1–10 colors. `split`: 0–100 percentage of candidate revealed. | `wave-compare` on range input → `{split}`. |
+| `swatch-wave-contrast-checker` | `colors`: `{foreground,background}`. | `wave-contrast` after color input or Swap → `{ratio,normal,large,enhanced,foreground,background}`. |
+| `swatch-wave-hue-strip` | `hue`: 0–359; read-only `color` (hex). The lightness input belongs to the component UI. | `wave-color` on range commit or copy control → `{hex}`. |
+| `swatch-wave-gradient-editor` | `stops`: array of 2–5 colors; read-only `angle` (degrees), `css` (a CSS `linear-gradient(options)` string). | `wave-gradient` on native angle or stop commit → `{angle,stops,css}`. |
 
-All colors are full six-digit hex values with the leading `#`. Invalid values are discarded or leave prior state unchanged. Array getters return copies. Palette chips provide readable foreground text. Scale-independent contrasts use relative luminance and AA-normal (4.5:1), AA-large (3:1) and AAA-normal (7:1) gates.
+### Value rules
 
-## Interaction and accessibility
+- Input colors use six-digit hex with a leading `#`, e.g. `#63A996`. Valid values are normalized to uppercase. The orb treats invalid colors as unselected; array tools discard invalid entries and enforce their length limits. Palette Compare and Gradient Editor keep the previous valid state if input does not meet their minimum.
+- Input arrays are copied into component state; returned arrays can be changed without modifying the original state. Programmatic assignments are silent and do not steal focus. Event payloads are suitable for application handling, but should not be treated as authorization or proof of a successful save.
+- Custom events bubble and cross shadow boundaries. Listen on an instance or delegate from a wrapper. If both rail and tray emit `wave-anchor-change`, `detail.anchors` is shared; only the rail provides `hex`, `name` and `selected`.
+- Relative-luminance thresholds are AA normal text (`ratio >= 4.5`), AA large text (`ratio >= 3`), and AAA normal text (`ratio >= 7`). Use the unrounded numeric ratio for decisions and the human-readable display for UI. It tests one pair, not an entire website.
+- Clipboard availability depends on context and permission. Components show status text and attempt a legacy copy fallback. Provide visible content users can still copy manually.
 
-The wave rail is one tab stop with arrows, Home and End to explore; Enter and Space toggle, and Escape clears the preview. On touch screens, slide a thumb sideways to preview without pinning, or tap to pin exactly one color. Vertical gestures still scroll the page. The normal-motion rail staggers the local crest, shoulder cards and graded cast shadows; reduced motion takes the same state directly to its final pose. The orb is decorative Canvas with a text fallback and avoids frames when offscreen, hidden, disconnected or reduced motion is selected. Native ranges, color inputs and buttons remain operable across the remaining tools. Studio updates its status when anchors change. Programmatically setting new colors does not steal focus.
+### State wiring
+
+~~~js
+const tray = document.querySelector('swatch-wave-anchor-tray');
+const rail = document.querySelector('swatch-wave-rail');
+const suggestions = document.querySelector('swatch-wave-palette-suggestions');
+
+const updateAnchors = ({ detail: { anchors } }) => {
+  rail.anchors = anchors;
+  tray.values = anchors;
+  suggestions.anchors = anchors;
+};
+
+rail.addEventListener('wave-anchor-change', updateAnchors);
+tray.addEventListener('wave-anchor-change', updateAnchors);
+~~~
+
+The silent setters avoid a recursive event chain. See [a full authoring pattern](authoring.md), [keyboard and touch behavior](accessibility.md), and the [Studio implementation](../studio/studio.js).
