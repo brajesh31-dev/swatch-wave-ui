@@ -142,7 +142,10 @@ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=u
   assert.equal(await phone.locator('swatch-wave-anchor-tray .chip').count(),0,'horizontal thumb scrub previews without anchoring');
   await phone.waitForFunction(()=>document.querySelector('swatch-wave-color-orb').color==='#AE6532');
   const reduced=phone.locator('swatch-wave-rail .card').nth(51);
-  await phone.waitForFunction(()=>Number(document.querySelector('swatch-wave-rail').shadowRoot.querySelectorAll('.card')[51].style.transform.match(/rotateX\(([-.\d]+)deg\)/)?.[1])<=3.1);
+  await phone.waitForFunction(()=>{
+    const pose=document.querySelector('swatch-wave-rail').shadowRoot.querySelectorAll('.card')[51].style.transform;
+    return Number(pose.match(/rotateX\(([-.\d]+)deg\)/)?.[1])===3&&Number(pose.match(/rotateZ\(([-.\d]+)deg\)/)?.[1])===0;
+  });
   const settled=await reduced.evaluate(el=>el.style.transform);await phone.waitForTimeout(90);
   assert.equal(await reduced.evaluate(el=>el.style.transform),settled,'reduced motion commits the rail pose with no follow-through');
   await phone.touchscreen.tap(deck.x+deck.width*.44,deck.y+deck.height*.68);
