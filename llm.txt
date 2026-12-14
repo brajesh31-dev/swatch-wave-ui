@@ -1,0 +1,3 @@
+# Swatch Wave UI
+
+See [llms.txt](llms.txt) for the component and documentation index.
