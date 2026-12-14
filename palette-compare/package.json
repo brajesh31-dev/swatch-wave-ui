@@ -1,0 +1,37 @@
+{
+  "name": "@brajesh31-dev/swatch-wave-ui-palette-compare",
+  "version": "1.0.0",
+  "description": "Reveal a second palette across the first without changing either, using an accessible range control.",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/swatch-wave-ui.git",
+    "directory": "palette-compare"
+  },
+  "homepage": "https://brajesh31-dev.github.io/swatch-wave-ui/palette-compare/",
+  "bugs": {
+    "url": "https://github.com/brajesh31-dev/swatch-wave-ui/issues"
+  },
+  "exports": "./palette-compare.js",
+  "files": [
+    "palette-compare.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "web-components",
+    "color",
+    "palette",
+    "design",
+    "accessibility",
+    "animation"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
