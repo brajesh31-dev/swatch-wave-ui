@@ -17,6 +17,10 @@ export class SwatchWaveRail extends HTMLElement {
 .scene{position:absolute;inset:0;perspective:850px;perspective-origin:50% 76%;pointer-events:none}
 .base-shadow{position:absolute;bottom:4.4%;left:10%;width:80%;height:17%;background:linear-gradient(140deg,#b3b3a37d,#d2d2c858);clip-path:polygon(4% 60%,88% 45%,99% 100%,2% 100%);filter:blur(1px);pointer-events:none}
 .card,.cast{position:absolute;left:50%;bottom:12%;width:var(--w,56px);height:var(--h,154px);transform-origin:center bottom;pointer-events:none}
+.card{padding:var(--pad,4px);display:flex;flex-direction:column;align-items:stretch;justify-content:start;text-align:left;appearance:none;cursor:pointer;box-shadow:0 1px 1px #3334,inset 0 0 0 1px #fff8,inset -1px 0 1px #aaa69b8c;border:0;border-radius:3px 3px 1px 1px;background:linear-gradient(153deg,#fdfcf6,#efede2);overflow:hidden}
+.card:focus-visible{outline-offset:-2px}.card[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px #393e32,0 1px 1px #3335}.area{height:72%;flex:none;border-radius:1px;background:var(--sw);box-shadow:inset 0 1px 2px #0002,inset 0 0 0 1px #0000000a}.card strong,.card small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.card strong{margin-top:6%;font:700 var(--cardfont,7px)/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.02em}.card small{margin-top:8%;font-size:calc(var(--cardfont,7px)*.76);opacity:.63}.stripe{height:6%;margin-top:auto;background:var(--sw);opacity:.82}
+.cast{background:#44483c42;filter:blur(1px);clip-path:polygon(0 0,88% 0,100% 100%,0 100%);will-change:transform,opacity}
 </style><div class="base-shadow" aria-hidden="true"></div><div class="deck" role="group" aria-label="Color swatches" aria-describedby="instructions"><div class="scene"></div></div><p class="sr" id="instructions">Use arrow keys to preview swatches. Press Enter or Space to add or remove a selected anchor.</p>`;
   }
   get anchors(){return [...this.#chosen];}
