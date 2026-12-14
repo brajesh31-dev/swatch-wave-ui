@@ -17,4 +17,4 @@ All colors are full six-digit hex values with the leading `#`. Invalid values ar
 
 ## Interaction and accessibility
 
-The wave rail is one tab stop with arrows, Home and End to explore; Enter and Space toggle, and Escape clears the preview. City-sized screens use touch selection and preserve vertical scrolling. The orb is decorative Canvas with a text fallback and avoids frames when offscreen, hidden, disconnected or reduced motion is selected. Native ranges, color inputs and buttons remain operable across the remaining tools. Studio updates its status when anchors change. Programmatically setting new colors does not steal focus.
+The wave rail is one tab stop with arrows, Home and End to explore; Enter and Space toggle, and Escape clears the preview. Small screens use touch selection and preserve vertical scrolling. The orb is decorative Canvas with a text fallback and avoids frames when offscreen, hidden, disconnected or reduced motion is selected. Native ranges, color inputs and buttons remain operable across the remaining tools. Studio updates its status when anchors change. Programmatically setting new colors does not steal focus.
