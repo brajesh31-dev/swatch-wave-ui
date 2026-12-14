@@ -1,50 +1,100 @@
 # Swatch Wave UI
 
-[Original scene](https://brajesh31-dev.github.io/swatch-wave-ui/) · [Color Studio](https://brajesh31-dev.github.io/swatch-wave-ui/studio/) · [API](docs/components.md) · [Release checklist](docs/release.md)
+![Swatch Wave UI: a pigmented paper fan, soft cast shadows and a luminous orb](docs/visuals/swatch-wave-hero.svg)
 
-Swatch Wave opens as a full-screen, paper-toned palette picker with live card tilt, a changing color orb, anchors and suggestions. The original scene is kept byte-for-byte at the repository root. The separately linked Color Studio connects eight browser-native components, each independently importable.
+**A color studio you can touch.** Sweep through 69 paper swatches, pin up to three colors, and turn those anchors into a palette you can compare, test, and reuse. Built by [Brajesh Kumar](https://github.com/brajesh31-dev) with native Web Components and no runtime dependencies.
 
-| Tool | Try it | Independent package |
-| --- | --- | --- |
-| Wave Rail | [Demo](https://brajesh31-dev.github.io/swatch-wave-ui/wave-rail/) | `@brajesh31-dev/swatch-wave-ui-wave-rail` |
-| Color Orb | [Demo](https://brajesh31-dev.github.io/swatch-wave-ui/color-orb/) | `@brajesh31-dev/swatch-wave-ui-color-orb` |
-| Anchor Tray | [Demo](https://brajesh31-dev.github.io/swatch-wave-ui/anchor-tray/) | `@brajesh31-dev/swatch-wave-ui-anchor-tray` |
-| Palette Suggestions | [Demo](https://brajesh31-dev.github.io/swatch-wave-ui/palette-suggestions/) | `@brajesh31-dev/swatch-wave-ui-palette-suggestions` |
-| Palette Compare | [Demo](https://brajesh31-dev.github.io/swatch-wave-ui/palette-compare/) | `@brajesh31-dev/swatch-wave-ui-palette-compare` |
-| Contrast Checker | [Demo](https://brajesh31-dev.github.io/swatch-wave-ui/contrast-checker/) | `@brajesh31-dev/swatch-wave-ui-contrast-checker` |
-| Hue Strip | [Demo](https://brajesh31-dev.github.io/swatch-wave-ui/hue-strip/) | `@brajesh31-dev/swatch-wave-ui-hue-strip` |
-| Gradient Editor | [Demo](https://brajesh31-dev.github.io/swatch-wave-ui/gradient-editor/) | `@brajesh31-dev/swatch-wave-ui-gradient-editor` |
+[Original scene](https://brajesh31-dev.github.io/swatch-wave-ui/) · [Color Studio](https://brajesh31-dev.github.io/swatch-wave-ui/studio/) · [Quickstart](#quickstart) · [Documentation](docs/README.md) · [Distribution status](docs/distribution.md)
 
-## Install
+| **69 swatches** | **8 independent tools** | **9 package manifests** | **No runtime dependencies** |
+| :---: | :---: | :---: | :---: |
+| A native 3D paper rail | Eight isolated browser demos | Eight leaf packages and one umbrella | Use through HTTP or a client-side module |
 
-Once the package version is published, use the GitHub Packages channel:
+## Try the experience
 
-```sh
-npm install @brajesh31-dev/swatch-wave-ui-wave-rail --registry=https://npm.pkg.github.com
-```
+The **original scene** is the full-screen reconstruction: paper cards and an orb above a compact anchor tray. **Color Studio** is the companion workbench. It keeps the original route intact and adds comparison, contrast, hue, and gradient tools on its own route.
 
-GitHub Packages installations require authorized registry credentials. Do not commit tokens. The same package name can be installed from npmjs.com without the registry flag only after that separate channel shows the published version. The umbrella package is `@brajesh31-dev/swatch-wave-ui`.
+![Three illustrated rail poses: flat at rest, a cobalt crest, and a dark-to-ochre crossfall](docs/visuals/rail-choreography.svg)
 
-```js
-import '@brajesh31-dev/swatch-wave-ui-wave-rail';
-```
-```html
+*Original vector studies, not screenshots or claims of frame-perfect playback. See [motion choreography](docs/choreography.md) for what each layer does.*
+
+Move across the rail, or scrub it with your thumb. A crest opens where you point, its neighbors follow, and the color blooms in the orb. Tap or press Enter to pin a swatch. In Color Studio, pinned colors update the working palette, comparison, contrast sample, and gradient. [Try the connected workbench](https://brajesh31-dev.github.io/swatch-wave-ui/studio/).
+
+## Eight independent components
+
+| Tool | What it does | Live demo | Package |
+| --- | --- | --- | --- |
+| [Wave Rail](wave-rail/README.md) | Sweep a deck of 69 cards; pin colors with touch, pointer or keyboard. | [Try](https://brajesh31-dev.github.io/swatch-wave-ui/wave-rail/) | `@brajesh31-dev/swatch-wave-ui-wave-rail` |
+| [Color Orb](color-orb/README.md) | Preview material color in a layered Canvas orb with a text equivalent. | [Try](https://brajesh31-dev.github.io/swatch-wave-ui/color-orb/) | `@brajesh31-dev/swatch-wave-ui-color-orb` |
+| [Anchor Tray](anchor-tray/README.md) | Add, remove, and clear up to three hex anchors. | [Try](https://brajesh31-dev.github.io/swatch-wave-ui/anchor-tray/) | `@brajesh31-dev/swatch-wave-ui-anchor-tray` |
+| [Palette Suggestions](palette-suggestions/README.md) | Generate and copy five related colors from one to three anchors. | [Try](https://brajesh31-dev.github.io/swatch-wave-ui/palette-suggestions/) | `@brajesh31-dev/swatch-wave-ui-palette-suggestions` |
+| [Palette Compare](palette-compare/README.md) | Slide a reveal boundary between two palettes without editing either. | [Try](https://brajesh31-dev.github.io/swatch-wave-ui/palette-compare/) | `@brajesh31-dev/swatch-wave-ui-palette-compare` |
+| [Contrast Checker](contrast-checker/README.md) | Check WCAG contrast thresholds for a selected foreground/background pair. | [Try](https://brajesh31-dev.github.io/swatch-wave-ui/contrast-checker/) | `@brajesh31-dev/swatch-wave-ui-contrast-checker` |
+| [Hue Strip](hue-strip/README.md) | Choose a hue and lightness, then copy the resulting hex value. | [Try](https://brajesh31-dev.github.io/swatch-wave-ui/hue-strip/) | `@brajesh31-dev/swatch-wave-ui-hue-strip` |
+| [Gradient Editor](gradient-editor/README.md) | Adjust the angle and colors, preview the result, and copy CSS. | [Try](https://brajesh31-dev.github.io/swatch-wave-ui/gradient-editor/) | `@brajesh31-dev/swatch-wave-ui-gradient-editor` |
+
+## Quickstart
+
+### Try one tool without a package manager
+
+Save this in a page served over HTTP. The Pages URL follows the deployed preview; pin a reviewed commit or verify a release artifact before using it for production.
+
+~~~html
+<script type="module"
+  src="https://brajesh31-dev.github.io/swatch-wave-ui/wave-rail/wave-rail.js"></script>
 <swatch-wave-rail></swatch-wave-rail>
-```
+~~~
 
-Each tool also works as a standalone module over HTTP without installing a package, for example `<script type="module" src="./wave-rail/wave-rail.js"></script>`. See [component API and events](docs/components.md).
+### Install a verified local archive
 
-## Verify locally
+From the source checkout, run `npm run pack`. In your consumer project, replace the path with the archive you built or a checksum-verified release download:
 
-Use Node 22+. No runtime dependency install is required. For automated browser tests, install Playwright and Chromium in your tooling environment (CI supplies these).
+~~~sh
+npm install ./artifacts/brajesh31-dev-swatch-wave-ui-wave-rail-1.0.0.tgz
+~~~
 
-```sh
+In the browser entry point:
+
+~~~js
+import '@brajesh31-dev/swatch-wave-ui-wave-rail';
+~~~
+
+The umbrella package registers all eight tools; its subpath exports also allow individual imports. [Install commands for all eight tools](docs/installation.md) · [How to verify package availability](docs/distribution.md).
+
+## Build a small color workflow
+
+The rail emits a new preview only when the current swatch changes. The orb paints that color; it does not own the selection. Wire the two in your application without importing the whole Studio:
+
+~~~js
+const rail = document.querySelector('swatch-wave-rail');
+const orb = document.querySelector('swatch-wave-color-orb');
+rail.addEventListener('wave-preview', ({ detail }) => {
+  orb.color = detail.hex;
+});
+~~~
+
+Use `wave-anchor-change` for committed anchors. The application owns persistence and validation. See [all properties, events and callbacks](docs/components.md) and the [authoring guide](docs/authoring.md).
+
+## Documentation
+
+| Use it | Understand it | Maintain it |
+| --- | --- | --- |
+| [Documentation index](docs/README.md) | [Architecture](docs/architecture.md) | [Verification](docs/verification.md) |
+| [Installation](docs/installation.md) | [Motion choreography](docs/choreography.md) | [Release checklist](docs/release.md) |
+| [API and events](docs/components.md) | [Accessibility and limitations](docs/accessibility.md) | [Distribution status](docs/distribution.md) |
+| [Application authoring](docs/authoring.md) | [Custom Elements Manifest](custom-elements.json) | [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Security](SECURITY.md) |
+
+## Develop from source
+
+~~~sh
 npm test
 npm run build
 npm run pack
 npm run test:browser
-```
+~~~
 
-For a manual check serve the directory over HTTP, open the root scene, and visit `/studio/`. Every tool has an independent demo and respects native keyboard controls. Use `CHROMIUM_PATH` to point the browser test to an existing Chromium binary.
+Use Node 22 or newer. The browser suite requires Playwright and Chromium in the test environment; [verification](docs/verification.md) shows how to run it. Chromium checks are not a claim of formal WCAG, screen-reader, or cross-engine certification. See [accessible use and scope](docs/accessibility.md).
 
-Original code and art © 2026 Brajesh Kumar. [MIT License](LICENSE).
+[GitHub Releases](https://github.com/brajesh31-dev/swatch-wave-ui/releases) and [GitHub Packages](https://github.com/brajesh31-dev/swatch-wave-ui/packages) are separate from [npmjs.com](https://www.npmjs.com/package/@brajesh31-dev/swatch-wave-ui). The manifest version and tarball evidence do not prove remote publication.
+
+Original artwork and code © 2026 [Brajesh Kumar](https://github.com/brajesh31-dev). [MIT License](LICENSE) · [Asset provenance](NOTICE).
